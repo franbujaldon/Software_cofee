@@ -1,0 +1,36 @@
+# Blueprint opcional. No despliega nada por sí solo.
+services:
+  - type: web
+    name: mesa-cafe
+    runtime: node
+    plan: 0.5c-512mb
+    region: oregon
+    numInstances: 1
+    buildCommand: npm ci --include=dev && npm run verify
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: mesa-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 24.18.0
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DEMO_MODE
+        value: "false"
+      - key: DATABASE_PATH
+        value: /var/data/mesa-cafe.sqlite
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: PROVIDER_EMAIL
+        sync: false
+      - key: PROVIDER_PASSWORD
+        sync: false
+      - key: PROVIDER_NAME
+        value: Proveedor

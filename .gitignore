@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.angular/
+data/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.log
+coverage/
+artifacts/
+.DS_Store
+Thumbs.db
